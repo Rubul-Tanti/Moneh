@@ -47,6 +47,8 @@ function bodyWithoutMetadata(markdown: string): string {
     .slice(headingIndex + 1)
     .trim()
     .replace(/^#\s+.+\n+/, '')
+    .split(/\n## FAQPage JSON-LD\s*\n/i)[0]
+    .trim()
 }
 
 export const posts: BlogPost[] = Object.entries(markdownFiles)
