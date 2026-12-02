@@ -46,6 +46,7 @@ export function Footer() {
             <Link to="/#e2e">Services</Link>
             <Link to="/case-studies">Case Studies</Link>
             <Link to="/#why">Why us</Link>
+            <Link to="/blog">Blog</Link>
             <Link to="/contact">Contact</Link>
           </nav>
           <span className="mute">© Moneh </span>

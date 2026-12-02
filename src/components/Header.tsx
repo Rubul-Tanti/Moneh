@@ -17,6 +17,7 @@ export function Header() {
 
   const isContactPage = pathname.replace(/\/+$/, '') === '/contact'
   const isCaseStudiesPage = pathname === '/case-studies'
+  const isBlogPage = pathname === '/blog' || pathname.startsWith('/blog/')
   const homePath = pathname === '/' ? '' : '/'
 
   const closeMenu = (): void => setMenuOpen(false)
@@ -25,7 +26,8 @@ export function Header() {
     { number: '01', label: 'Services', to: `${homePath}#e2e` },
     { number: '02', label: 'Case Studies', to: '/case-studies' },
     { number: '03', label: 'Why us', to: `${homePath}#why` },
-    { number: '04', label: 'Contact', to: '/contact' },
+    { number: '04', label: 'Blog', to: '/blog' },
+    { number: '05', label: 'Contact', to: '/contact' },
   ]
 
   useEffect(() => {
@@ -61,6 +63,7 @@ export function Header() {
   const isActive = (item: NavItem): boolean => {
     if (item.label === 'Contact') return isContactPage
     if (item.label === 'Case Studies') return isCaseStudiesPage
+    if (item.label === 'Blog') return isBlogPage
     return false
   }
 

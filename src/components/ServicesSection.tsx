@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { scrollToElement } from '../smoothScroll'
 
@@ -12,6 +13,7 @@ const stageContent = {
     services: [
       {
         title: 'Web design',
+        slug: 'web-design',
         description:
           'Modern, responsive websites designed around your brand, audience and goals.',
         img: '/images/services/web-design.webp',
@@ -20,6 +22,7 @@ const stageContent = {
       },
       {
         title: 'Web development',
+        slug: 'web-design',
         description:
           'Fast, scalable websites and full-stack applications built for real businesses.',
         img: '/images/services/ecom_website.png',
@@ -38,6 +41,7 @@ const stageContent = {
     services: [
       {
         title: 'Mobile development',
+        slug: 'mobile-app-development',
         description:
           'Cross-platform mobile apps for iOS and Android using modern technologies.',
         img: '/images/services/mobile.webp',
@@ -46,6 +50,7 @@ const stageContent = {
       },
       {
         title: 'AI integration',
+        slug: 'ai-integration',
         description:
           'AI-powered chatbots, automation, assistants and intelligent features integrated into your products.',
         img: '/images/services/ai.png',
@@ -64,6 +69,7 @@ const stageContent = {
     services: [
       {
         title: 'Logo & branding',
+        slug: 'branding',
         description:
           'Distinctive logos and visual identities that make your business instantly recognisable.',
         img: '/images/services/logo.png',
@@ -72,6 +78,7 @@ const stageContent = {
       },
       {
         title: 'Social media marketing',
+        slug: 'digital-marketing',
         description:
           'Content, campaigns and social media strategy designed to build attention and bring in customers.',
         img: '/images/services/social.webp',
@@ -658,8 +665,9 @@ export function ServicesSection() {
                                       }
                                     </p>
 
-                                    {/* Arrow */}
-
+                                    <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-white">
+                                      Explore service <span aria-hidden="true">→</span>
+                                    </span>
 
                                   </div>
 
@@ -667,6 +675,11 @@ export function ServicesSection() {
 
                               </div>
 
+                              <Link
+                                to={`/services/${service.slug}`}
+                                aria-label={`Explore ${service.title}`}
+                                className="service-card-link absolute inset-0 z-10 rounded-[28px]"
+                              />
                             </motion.article>
                           ),
                         )}
@@ -678,6 +691,25 @@ export function ServicesSection() {
               )}
 
             </div>
+          </div>
+        </div>
+
+        <div className="mt-12 border-t border-black/10 pt-8">
+          <p className="mb-5 text-sm font-semibold text-black/60">Explore growth services</p>
+          <div className="flex flex-wrap gap-3">
+              {[
+                { label: 'SEO', slug: 'seo' },
+                { label: 'Google Ads', slug: 'google-ads' },
+                { label: 'Meta Ads', slug: 'meta-ads' },
+              ].map((service) => (
+                <Link
+                  key={service.slug}
+                  to={`/services/${service.slug}`}
+                  className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-medium transition-colors hover:border-black hover:bg-black hover:text-white"
+                >
+                  {service.label} <span aria-hidden="true">→</span>
+                </Link>
+              ))}
           </div>
         </div>
 

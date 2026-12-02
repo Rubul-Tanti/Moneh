@@ -1,4 +1,6 @@
 import { caseStudies } from './components/caseStudy'
+import { posts } from './blog'
+import { getServiceBySlug, services } from './services'
 
 export const SITE_URL = 'https://moneh.in'
 export const SITE_NAME = 'Moneh'
@@ -10,6 +12,9 @@ export const PUBLIC_ROUTES = [
   '/',
   '/case-studies',
   ...caseStudies.map((study) => study.href),
+  '/blog',
+  ...posts.map((post) => `/blog/${post.slug}`),
+  ...services.map((service) => `/services/${service.slug}`),
   '/contact',
 ]
 
@@ -39,12 +44,33 @@ const routeMetadata: Record<string, RouteMetadata> = {
     description:
       'Talk with Moneh about your website, app, software or marketing project. Share your goals and get a clear next step from our digital product team today.',
   },
+  '/blog': {
+    title: 'Digital Product Insights & Studio Notes | Moneh',
+    description:
+      'Read practical insights from Moneh on websites, apps, AI, branding and digital marketing. Learn how to plan, build and grow better digital products.',
+  },
 }
 
 function getRouteMetadata(pathname: string): RouteMetadata {
   const normalizedPath = pathname.replace(/\/+$/, '') || '/'
   const knownRoute = routeMetadata[normalizedPath]
   if (knownRoute) return knownRoute
+
+  const post = posts.find((item) => `/blog/${item.slug}` === normalizedPath)
+  if (post) {
+    return {
+      title: `${post.title} | Moneh`,
+      description: post.excerpt,
+    }
+  }
+
+  const service = services.find((item) => `/services/${item.slug}` === normalizedPath)
+  if (service) {
+    return {
+      title: `${service.name} | Moneh`,
+      description: service.description,
+    }
+  }
 
   const study = caseStudies.find((item) => item.href === normalizedPath)
   if (study) {
@@ -66,7 +92,12 @@ function escapeJsonForHtml(value: unknown): string {
   return JSON.stringify(value).replace(/</g, '\\u003c')
 }
 
-function getStructuredData(): string {
+function getStructuredData(pathname: string): string {
+  const serviceSlug = pathname.replace(/^\/services\//, '')
+  const service = pathname.startsWith('/services/')
+    ? getServiceBySlug(serviceSlug)
+    : undefined
+
   return escapeJsonForHtml({
     '@context': 'https://schema.org',
     '@graph': [
@@ -90,6 +121,17 @@ function getStructuredData(): string {
         publisher: { '@id': `${SITE_URL}/#organization` },
         inLanguage: 'en',
       },
+      ...(service
+        ? [{
+            '@type': 'Service',
+            '@id': `${SITE_URL}/services/${service.slug}#service`,
+            name: service.name,
+            description: service.description,
+            url: `${SITE_URL}/services/${service.slug}`,
+            provider: { '@id': `${SITE_URL}/#organization` },
+            areaServed: 'IN',
+          }]
+        : []),
     ],
   })
 }
@@ -97,7 +139,7 @@ function getStructuredData(): string {
 export function getSeoMetadata(pathname: string): SeoMetadata {
   const route = getRouteMetadata(pathname)
   const canonical = new URL(pathname, SITE_URL).href.replace(/\/$/, '') || SITE_URL
-  const structuredData = getStructuredData()
+  const structuredData = getStructuredData(pathname)
 
   return {
     ...route,

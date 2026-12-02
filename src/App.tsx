@@ -13,6 +13,8 @@ import { Hero } from './components/Hero'
 import { ServicesSection } from './components/ServicesSection'
 import { Testimonials } from './components/Testimonials'
 import { WhyUs } from './components/WhyUs'
+import { Blog, BlogPostPage } from './components/Blog'
+import { ServicePage } from './components/ServicePage'
 import { scrollToElement, setSmoothScrollInstance } from './smoothScroll'
 
 function App() {
@@ -76,6 +78,9 @@ function App() {
           />
           <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/case-studies/:slug" element={<ProjectCaseStudy />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPostPage />} />
+          <Route path="/services/:slug" element={<ServicePage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
